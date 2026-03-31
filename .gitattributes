@@ -1,0 +1,8 @@
+# Marcar carpetas de base de datos o docs como documentación para que no cuenten como código
+Database/* linguist-documentation
+*.sql linguist-documentation
+*.json linguist-documentation
+
+# Asegurar que reconozca C# y TypeScript
+*.cs linguist-detectable=true
+*.ts linguist-detectable=true
