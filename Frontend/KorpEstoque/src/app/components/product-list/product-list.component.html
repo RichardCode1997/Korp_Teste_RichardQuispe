@@ -1,0 +1,68 @@
+<div class="container mt-4">
+  <h2 class="text-3xl font-bold text-gray-800 mb-8">KORP | Inventory Management</h2>
+
+  <div class="card mb-4 shadow-sm border-0">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Register New Product</h5>
+    </div>
+    <div class="card-body bg-white">
+
+      <div *ngIf="errorMessage" class="alert alert-danger border-0 shadow-sm mb-4 d-flex align-items-center">
+        <i class="bi bi-exclamation-octagon-fill me-2"></i>
+        <div>
+          <strong>Validation Error:</strong> {{ errorMessage }}
+        </div>
+      </div>
+
+      <form (ngSubmit)="saveProduct()" #productForm="ngForm">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label fw-bold">Code</label>
+            <input type="text" name="code" [(ngModel)]="newProduct.code" class="form-control" placeholder="Ex: P001" required>
+          </div>
+          <div class="col-md-5">
+            <label class="form-label fw-bold">Description</label>
+            <input type="text" name="description" [(ngModel)]="newProduct.description" class="form-control" placeholder="Product Name" required>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fw-bold">Balance</label>
+            <input type="number" name="balance" [(ngModel)]="newProduct.balance" class="form-control" placeholder="0" required>
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-success w-100 shadow-sm" [disabled]="!productForm.form.valid">
+              Save
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="table-responsive rounded shadow-sm">
+    <table class="table table-striped table-hover border mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Code</th>
+          <th>Description</th>
+          <th>Balance (Stock)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products">
+          <td>{{ p.id }}</td>
+          <td class="font-mono font-bold text-primary">{{ p.code }}</td>
+          <td>{{ p.description }}</td>
+          <td [class.text-danger]="isStockCompromised(p.id, p.balance)"
+              [class.fw-bold]="isStockCompromised(p.id, p.balance)"
+              class="align-middle">
+              {{ p.balance }}
+              <i *ngIf="isStockCompromised(p.id, p.balance)"
+                class="bi bi-exclamation-triangle-fill ms-1"
+                title="Stock compromised by open invoices"></i>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

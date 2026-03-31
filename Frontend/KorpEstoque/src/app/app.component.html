@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">
+      <span class="text-primary">KORP</span> ERP System
+    </a>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item me-2">
+          <a class="nav-link px-3 rounded" routerLink="/inventory" routerLinkActive="active bg-secondary text-white">
+            Inventory Management
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3 rounded" routerLink="/billing" routerLinkActive="active bg-secondary text-white">
+            Billing & Invoices
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ms-4 d-none d-md-block border-start ps-4 border-secondary">
+      <small class="text-white-50">
+        System Status: <span class="text-success">● Connected</span>
+      </small>
+    </div>
+  </div>
+</nav>
+
+<main class="container mt-4">
+  <router-outlet></router-outlet>
+</main>

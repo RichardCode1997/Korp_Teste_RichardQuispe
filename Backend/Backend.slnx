@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Korp.Estoque.API/Korp.Estoque.API.csproj" />
+  <Project Path="Korp.Faturamento.API/Korp.Faturamento.API.csproj" />
+</Solution>
