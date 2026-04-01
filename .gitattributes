@@ -6,3 +6,7 @@ Database/* linguist-documentation
 # Asegurar que reconozca C# y TypeScript
 *.cs linguist-detectable=true
 *.ts linguist-detectable=true
+
+# Ignorar rastro de Apex
+*.cls linguist-detectable=false
+*.cls linguist-documentation=false
