@@ -32,8 +32,8 @@
             <ul class="list-group list-group-flush border-top">
               <li *ngFor="let item of tempInvoiceItems" class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 py-2 small">
                 <div>
-                  <span class="fw-bold text-primary">{{ products[item.productId-1].code }}</span>
-                  <div class="text-muted" style="font-size: 0.7rem;">{{ products[item.productId-1].description }}</div>
+                  <span class="fw-bold text-primary">{{ getProduct(item.productId)?.code }}</span>
+                  <div class="text-muted" style="font-size: 0.7rem;">{{ getProduct(item.productId)?.description }}</div>
                 </div>
                 <span class="badge bg-dark rounded-pill">Qty: {{ item.quantity }}</span>
               </li>
@@ -74,18 +74,18 @@
 
                     <div class="d-flex justify-content-between align-items-center">
                       <div>
-                        <span class="text-primary fw-bold">{{ products[item.productId-1].code }}</span>
-                        <span class="text-dark ms-2 fw-semibold">{{ products[item.productId-1].description }}</span>
+                        <span class="text-primary fw-bold">{{ getProduct(item.productId)?.code }}</span>
+                        <span class="text-dark ms-2 fw-semibold">{{ getProduct(item.productId)?.description }}</span>
                       </div>
 
                       <div class="text-end">
-                        <span [class.text-success]="item.quantity <= products[item.productId-1].balance"
-                              [class.text-danger]="item.quantity > products[item.productId-1].balance"
+                        <span [class.text-success]="item.quantity <= (getProduct(item.productId)?.balance ?? 0)"
+                              [class.text-danger]="item.quantity > (getProduct(item.productId)?.balance ?? 0)"
                               class="fw-bold">
                           Req: {{ item.quantity }}
                         </span>
                         <span class="mx-1 text-muted">/</span>
-                        <span class="text-muted small">Stock: {{ products[item.productId-1].balance }}</span>
+                        <span class="text-muted small">Stock: {{ getProduct(item.productId)?.balance ?? 0 }}</span>
                       </div>
                     </div>
                   </div>

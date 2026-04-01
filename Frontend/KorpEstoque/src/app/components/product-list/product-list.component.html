@@ -18,7 +18,7 @@
         <div class="row g-3">
           <div class="col-md-3">
             <label class="form-label fw-bold">Code</label>
-            <input type="text" name="code" [(ngModel)]="newProduct.code" class="form-control" placeholder="Ex: P001" required>
+            <input type="text" name="code" [(ngModel)]="newProduct.code" class="form-control bg-light" placeholder="Auto-generated" readonly required>
           </div>
           <div class="col-md-5">
             <label class="form-label fw-bold">Description</label>
@@ -26,11 +26,13 @@
           </div>
           <div class="col-md-2">
             <label class="form-label fw-bold">Balance</label>
-            <input type="number" name="balance" [(ngModel)]="newProduct.balance" class="form-control" placeholder="0" required>
+            <input type="number" name="balance" [(ngModel)]="newProduct.balance" class="form-control" placeholder="0" required min="1">
+            <small *ngIf="newProduct.balance <= 0 && productForm.submitted" class="text-danger fw-bold">Min unit: 1</small>
           </div>
           <div class="col-md-2 d-flex align-items-end">
-            <button type="submit" class="btn btn-success w-100 shadow-sm" [disabled]="!productForm.form.valid">
-              Save
+            <button type="submit" class="btn btn-success w-100 shadow-sm"
+                    [disabled]="!productForm.form.valid || newProduct.balance <= 0">
+              <i class="bi bi-plus-circle me-1"></i> Save
             </button>
           </div>
         </div>
@@ -59,8 +61,12 @@
               {{ p.balance }}
               <i *ngIf="isStockCompromised(p.id, p.balance)"
                 class="bi bi-exclamation-triangle-fill ms-1"
+                style="color: #dc3545;"
                 title="Stock compromised by open invoices"></i>
           </td>
+        </tr>
+        <tr *ngIf="products.length === 0">
+          <td colspan="4" class="text-center text-muted">No products found. Load data to begin.</td>
         </tr>
       </tbody>
     </table>

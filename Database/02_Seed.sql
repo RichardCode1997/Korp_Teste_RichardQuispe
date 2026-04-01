@@ -33,3 +33,4 @@ GO
 SELECT 'Seed data successfully loaded in English' as ExecutionStatus;
 
 GO
+

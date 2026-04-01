@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { BillingService } from '../../services/billing.service';
 import { ProductService } from '../../services/product.service';
-// Ensure these paths match your models folder
 import { Invoice, InvoiceItem } from '../../models/invoice';
 import { Product } from '../../models/product';
 
@@ -11,11 +10,9 @@ import { Product } from '../../models/product';
   styleUrls: ['./billing.component.css']
 })
 export class BillingComponent implements OnInit {
-  // Using specific interfaces instead of 'any'
   invoices: Invoice[] = [];
   products: Product[] = [];
 
-  // Form properties for two-way binding
   selectedProductId: number = 0;
   quantity: number = 1;
   tempInvoiceItems: InvoiceItem[] = [];
@@ -31,8 +28,12 @@ export class BillingComponent implements OnInit {
   }
 
   /**
-   * Fetches all invoices and synchronizes with the local array
+   * Helper to find a product by ID safely
    */
+  getProduct(id: number): Product | undefined {
+    return this.products.find(p => p.id === id);
+  }
+
   loadInvoices(): void {
     this.billingService.getInvoices().subscribe({
       next: (data: Invoice[]) => {
@@ -42,9 +43,6 @@ export class BillingComponent implements OnInit {
     });
   }
 
-  /**
-   * Fetches products to display names and current stock levels
-   */
   loadProducts(): void {
     this.productService.getProducts().subscribe({
       next: (data: Product[]) => {
@@ -54,34 +52,25 @@ export class BillingComponent implements OnInit {
     });
   }
 
-  /**
-   * Adds an item to a temporary buffer before generating the final invoice
-   */
   addItem(): void {
     if (this.selectedProductId > 0 && this.quantity > 0) {
       this.tempInvoiceItems.push({
-        id: 0, // Default for new items
-        invoiceId: 0, // Linked by backend during save
+        id: 0,
+        invoiceId: 0,
         productId: Number(this.selectedProductId),
         quantity: this.quantity
       });
-
-      // Reset UI fields
       this.selectedProductId = 0;
       this.quantity = 1;
     }
   }
 
-  /**
-   * Maps the temporary list to the Backend model and saves it
-   */
   saveInvoice(): void {
     if (this.tempInvoiceItems.length === 0) return;
 
-    // Creating the object following your C# 'Invoice' class structure
     const newInvoice: Invoice = {
-      id: 0, // Primary Key handled by DB
-      number: 0, // Sequential number handled by Backend logic
+      id: 0,
+      number: 0,
       date: new Date().toISOString(),
       status: 'Open',
       items: this.tempInvoiceItems
@@ -97,9 +86,6 @@ export class BillingComponent implements OnInit {
     });
   }
 
-  /**
-   * Triggers the finalization process (Close & Sync stock)
-   */
   finalizeInvoice(id: number): void {
     if (!id) return;
 
